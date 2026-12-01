@@ -1,0 +1,10 @@
+[theme]
+base = "dark"
+primaryColor = "#8b7bff"
+backgroundColor = "#0a0a0d"
+secondaryBackgroundColor = "#1b1b21"
+textColor = "#ededf2"
+
+[browser]
+# Sin telemetría: la app no envía datos a ningún servicio externo
+gatherUsageStats = false
