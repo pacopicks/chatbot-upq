@@ -73,7 +73,8 @@ SINONIMOS = {
     r"\b(recursamiento|recursar|etc|reprobe|repruebo|extraordinario)\w*": " recursamiento etc examen final ",
     r"\b(cuesta|cuestan|costos?|precios?|cobran|vale)\b": " cuesta precio costos ",
     r"\b(tarda|tardan|demora|tiempo|listo|lista)\b": " tarda horas listo ",
-    r"\b(mision|vision)\b": " mision vision ",
+    r"\bmision\b": " mision institucion publica calidad capital humano ",
+    r"\bvision\b": " vision 2030 institucion mas grande subsistema ",
     r"\b(psicologo|emocional|ansiedad|estres)\w*": " psicologo apoyo emocional ",
     r"\b(imss|seguro|nss)\b": " seguro imss ",
     r"\b(pagan|paga|sueldo|apoyo economico|remunerad\w*)\b": " apoyo economico empresa ",
@@ -169,7 +170,8 @@ def respuesta_precisa(pregunta: str, respuesta: str) -> str:
     """
     frases = oraciones(respuesta)
     q = quitar_saludo(pregunta)
-    if len(frases) <= 2 or (len(q.split()) <= 1 and not PIDE_CONTACTO.search(q)):
+    if len(frases) <= 2 or (len(q.split()) <= 1 and not PIDE_CONTACTO.search(q)
+                            and q not in ("mision", "vision")):
         return respuesta                   # una sola palabra ("becas"): respuesta completa
     contacto = [i for i, f in enumerate(frases) if es_contacto(f)]
     con_datos = [i for i, f in enumerate(frases)
@@ -192,6 +194,12 @@ def respuesta_precisa(pregunta: str, respuesta: str) -> str:
         for i in contenido:
             if raiz in limpiar(frases[i]):
                 return frases[i]
+    if re.search(r"\bmision\b", q) and re.search(r"\bvision\b", q):
+        # "¿misión y visión?": se contestan las dos oraciones
+        pedidas = [frases[i] for i in contenido
+                   if re.match(r"(su )?(mision|vision) es\b", limpiar(frases[i]))]
+        if pedidas:
+            return " ".join(pedidas)
     orden = sim.argsort()[::-1]
     if sim[orden[0]] < UMBRAL_DETALLE:      # pregunta general: respuesta completa
         return respuesta
