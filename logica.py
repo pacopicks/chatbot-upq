@@ -64,7 +64,7 @@ SINONIMOS = {
     r"\b(rector|rectora|director|dirige)\w*": " rectora ",
     r"\b(mascota|animal|equipo representativo)\w*": " mascota cardenales ",
     r"\b(alumnos|estudiantes|matricula)\b": " alumnos ",
-    r"\b(falta|faltas|asistencia|faltar)\b": " asistencia falta ",
+    r"\b(falta|faltas|falto|asistencia|faltar)\b": " asistencia falta ",
     r"\b(cafeteria|comer|comida|comedor|kafeteria|donde como|desayunar|almorzar)\b": " cafeterias ",
     r"\b(hablas|habla|idiomas?|español|speak|languages?|spanish)\b": " idioma español ingles english spanish ",
     r"\b(estacionamiento|carro|coche|auto)\b": " estacionamiento ",
@@ -86,6 +86,12 @@ SINONIMOS = {
     r"\b(tsu|tecnico superior)\b": " tsu tecnico superior universitario ",
     r"\b(telefono|numero|llamar|marcar|conmutador|phone|call)\b": " telefono conmutador ",
     r"\b(correo|email|mail|escribir)\b": " correo informes upq edu mx ",
+    r"\b(cambiarme|cambiarte|cambiarse|cambio|cambiar) de carrera\b": " cambiarte de carrera tronco comun ",
+    r"\b(darme|doy|pido|pedir|solicito|tramito|tramitar) (de )?(la )?baja\b": " darte de baja temporal vinculacion ",
+    r"\b(dura|duran|duracion)\b": " anos meses horas ",
+    r"\b(resultados?|quede|aceptaron)\b": " resultados correo redes oficiales ",
+    r"\bque es (el |la )?etc\b": " evaluacion a titulo de competencia ",
+    r"\b(entrar|ingresar|colocacion)\b": " colocacion nivel ",
     # inglés
     r"\b(founded|created|history|year|old)\b": " founded decree ",
     r"\b(mascot)\b": " mascot cardinals ",
@@ -121,7 +127,7 @@ def oraciones(respuesta: str):
 
 
 SALUDO_INICIAL = re.compile(
-    r"^(hola+|holi+s?|buenas?( (dias|tardes|noches))?|buen dia|hey|que tal|que onda|oye|"
+    r"^(hola+|holi+s?|buen[ao]s?( (dias|tardes|noches))?|buen dia|hey|que tal|que onda|oye|"
     r"hi|hello|hey there|good (morning|afternoon|evening))\b\s*")
 PIDE_CONTACTO = re.compile(r"\b(correo|email|e mail|mail|telefono|tel|numero|extension|ext|"
                            r"informes|contacto|contactar|llamar|phone|contact)\b")

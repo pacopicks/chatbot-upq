@@ -9,7 +9,7 @@ Chatbot que responde preguntas frecuentes sobre la **Universidad Politécnica de
 
 ```
 chatbot-upq/
-├── data/corpus_upq.csv          # corpus: texto, intencion, respuesta, respuesta_en, fuente (27 intenciones, 1296 preguntas en español e inglés)
+├── data/corpus_upq.csv          # corpus: texto, intencion, respuesta, respuesta_en, fuente (27 intenciones, 1386 preguntas en español e inglés)
 ├── notebooks/entrenamiento.ipynb # carga, limpieza, TF-IDF, comparativa SVM vs Regresión Logística
 ├── models/                       # modelo.pkl, vectorizador.pkl, respuestas.pkl, respuestas_en.pkl, fuentes.pkl, matrices_confusion.png
 ├── ui/orbe_pensando.html         # orbe animado (WebGL) que se muestra mientras el bot "piensa"
@@ -49,10 +49,10 @@ Requisitos: **Python 3.11 o superior** y Git.
 
 | Modelo | F1 macro (prueba 80/20) | F1 macro (validación cruzada 5-fold) |
 |---|---|---|
-| **SVM lineal (seleccionado, C = 5)** | 0.816 | 0.811 |
-| Regresión Logística (C = 10) | 0.822 | 0.804 |
+| SVM lineal (C = 2) | 0.818 | 0.828 |
+| **Regresión Logística (seleccionado, C = 10)** | 0.825 | 0.831 |
 
-El parámetro de regularización `C` de cada algoritmo se eligió con **GridSearchCV** (validación cruzada de 5 folds sobre el conjunto de entrenamiento). Se selecciona el modelo con mayor F1 en **validación cruzada** (más estable que un solo split de 260 preguntas). Las matrices de confusión están en `models/matrices_confusion.png` y el análisis de errores (F1 por intención, exactitud por idioma) en el notebook.
+El parámetro de regularización `C` de cada algoritmo se eligió con **GridSearchCV** (validación cruzada de 5 folds sobre el conjunto de entrenamiento). Se selecciona el modelo con mayor F1 en **validación cruzada** (más estable que un solo split de 278 preguntas). Las matrices de confusión están en `models/matrices_confusion.png` y el análisis de errores (F1 por intención, exactitud por idioma) en el notebook.
 
 > Si se reentrena, el notebook usa `random_state=42` para que los resultados sean reproducibles. Las versiones de `requirements.txt` están fijadas porque los `.pkl` deben cargarse con la misma versión de scikit-learn con la que se entrenaron.
 
