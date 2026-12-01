@@ -1,4 +1,4 @@
-# Chatbot UPQ 🎓
+# Chatbot UPQ
 
 Chatbot que responde preguntas frecuentes sobre la **Universidad Politécnica de Querétaro** usando **aprendizaje supervisado** (TF-IDF + SVM / Regresión Logística). Todo corre localmente; no usa APIs externas.
 
