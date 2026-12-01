@@ -197,7 +197,13 @@ st.session_state.setdefault("mensajes", [])
 
 idioma = st.session_state.idioma
 ui = "en" if idioma == "en" else "es"
+if st.session_state.categoria not in CATEGORIAS:
+    st.session_state.categoria = "todos"
 categoria = st.session_state.categoria
+
+
+def elegir_tema(clave):
+    st.session_state.categoria = st.session_state[clave]
 
 # Se crean en orden (conversación arriba, barra abajo) pero la barra se llena primero,
 # para leer la pregunta antes de dibujar el historial. Mientras no haya conversación,
@@ -212,7 +218,12 @@ st.markdown(f'<p class="pie">{"Respuestas generadas con un modelo entrenado loca
 with barra:
     with st.popover(nombre_tema(categoria, ui), icon=CATEGORIAS[categoria]["icono"]):
         st.caption("Tema" if ui == "es" else "Topic")
-        st.radio("Tema", options=list(CATEGORIAS), key="categoria", label_visibility="collapsed",
+        # el radio usa una clave por idioma (sus etiquetas cambian con el idioma) y
+        # copia la elección a "categoria" con on_change
+        clave_tema = f"tema_{ui}"
+        st.session_state[clave_tema] = categoria
+        st.radio("Tema", options=list(CATEGORIAS), key=clave_tema, label_visibility="collapsed",
+                 on_change=elegir_tema, args=(clave_tema,),
                  format_func=lambda c: f"{CATEGORIAS[c]['icono']} **{CATEGORIAS[c][ui]}**",
                  captions=[DETALLES.get(c, ("", ""))[ui == "en"] for c in CATEGORIAS])
         st.caption("Idioma / Language")
